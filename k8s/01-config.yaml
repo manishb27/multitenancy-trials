@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secrets
+  namespace: multitenant-saas
+type: Opaque
+stringData:
+  POSTGRES_PASSWORD: "supersecretpassword"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: multitenant-saas
+data:
+  PROJECT_NAME: "Multi-Tenant SaaS K8s"
+  POSTGRES_USER: "postgres"
+  POSTGRES_SERVER: "postgres-service" # Service name in K8s
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "saas_master"

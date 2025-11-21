@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: saas-ingress
+  namespace: multitenant-saas
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # Important for passing the Host header correctly
+    nginx.ingress.kubernetes.io/upstream-vhost: $host
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: "*.saas.local" # Wildcard DNS
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: app-service
+            port:
+              number: 80
+  - host: "admin.saas.local" # Admin/Master specific domain if needed
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: app-service
+            port:
+              number: 80
